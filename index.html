@@ -1,21 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo Task Manager</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app-shell">
-    <h1>Todo Task Manager</h1>
-    <form id="task-form" class="task-form">
-      <input id="task-input" placeholder="Add a new task" aria-label="Task name">
-      <button type="submit">Add Task</button>
-    </form>
-    <p id="empty-state" class="empty-state">No tasks yet. Add your first task to get started.</p>
-    <ol id="task-list"></ol>
-  </main>
-  <script src="app.js"></script>
-</body>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow — Kanban, Tasks &amp; Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>FocusFlow</h1>
+        <p class="subtitle">Kanban board, priorities, due dates &amp; built-in Pomodoro focus timer</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="timer-pill">
+          <span id="timerDisplay">25:00</span>
+          <button id="timerToggleBtn" class="btn btn-sm btn-primary" type="button">Start</button>
+          <button id="timerResetBtn" class="btn btn-sm" type="button">Reset</button>
+        </div>
+        <button id="viewToggleBtn" class="btn" type="button">List View</button>
+        <button id="exportBtn" class="btn" type="button">Export JSON</button>
+        <button id="themeBtn" class="btn" type="button">Light</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-row">
+        <div class="stat-card"><span>Total</span><strong id="stTotal">0</strong></div>
+        <div class="stat-card"><span>In Progress</span><strong id="stDoing">0</strong></div>
+        <div class="stat-card"><span>Completed</span><strong id="stDone">0</strong></div>
+        <div class="stat-card"><span>Overdue</span><strong id="stOverdue" class="danger">0</strong></div>
+        <div class="stat-card"><span>Completion</span><strong id="stPct" class="accent">0%</strong></div>
+      </section>
+
+      <form id="taskForm" class="add-bar">
+        <input id="titleInput" placeholder="Add a new task... (press N)" required />
+        <input id="tagInput" placeholder="Tag (e.g. Study)" value="Work" />
+        <select id="priorityInput">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input id="dueInput" type="date" />
+        <button class="btn btn-primary" type="submit">+ Add Task</button>
+      </form>
+
+      <div class="filter-bar">
+        <input id="searchInput" placeholder="Search tasks... (press /)" />
+        <select id="filterPriority">
+          <option value="all">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <span id="hint" class="hint">Shortcuts: N add · / search · Esc reset</span>
+      </div>
+
+      <section id="boardContainer" class="board"></section>
+    </main>
+
+    <div id="toast" class="toast" hidden>
+      <span id="toastMsg">Task removed.</span>
+      <button id="undoBtn" class="btn btn-sm btn-primary" type="button">Undo</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
 </html>

@@ -1,41 +1,19 @@
-# Todo Task Manager
+# FocusFlow — Kanban, Tasks & Pomodoro Productivity App
 
-A lightweight task management web application built with HTML, CSS, and JavaScript. The project now includes persistent task storage in the browser, making it a cleaner and more practical front-end productivity app.
-
-## Overview
-
-This repository is a beginner-friendly project designed to practice DOM manipulation, event handling, browser storage, and clean user interface structure using plain web technologies.
+Clean, zero-dependency productivity web app combining a **Kanban board**, **List view**, priorities, due dates, overdue alerts, and a built-in **25-minute Pomodoro timer**.
 
 ## Features
+- **Kanban & List Views:** Instant toggle with live status moves (`To Do → In Progress → Done`).
+- **Priorities, Tags & Overdue Tracking:** Real-time stats bar and completion percentage.
+- **Built-in Pomodoro Timer:** Start, pause, reset focus sessions right inside the header.
+- **Undo Toast & Keyboard Shortcuts:** `N` to add, `/` to search, `Esc` to reset filters.
+- **Persistence & Export:** Auto-saves to `localStorage` with one-click JSON export.
+- **Dark / Light Theme** & automated Node.js unit tests via GitHub Actions.
 
-- add new tasks
-- delete existing tasks
-- persist tasks with local storage
-- simple responsive layout with no external frameworks
+## Run Locally / Tests
 
-## Tech Stack
+Open `index.html` in any browser.
 
-- HTML5
-- CSS3
-- JavaScript
-
-## How To Run
-
-1. Clone or download the repository.
-2. Open `index.html` in a web browser.
-
-## Learning Focus
-
-This project demonstrates:
-
-- JavaScript DOM manipulation
-- event-driven UI interactions
-- local storage persistence
-- front-end project structuring with vanilla web technologies
-
-## Future Improvements
-
-- support task completion states
-- add edit functionality
-- add filters for active and completed tasks
-- improve mobile responsiveness further
+```bash
+node --test tests/store.test.mjs
+```
